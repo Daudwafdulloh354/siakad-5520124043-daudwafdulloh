@@ -15,10 +15,10 @@ class DatabaseSeeder extends Seeder
                 $now = now();
 
                 DB::table('users')->updateOrInsert(
-                    ['email' => 'admin@siakad.test'],
+                    ['email' => 'admin@siakad.com'],
                     [
                         'name' => 'Admin SIAKAD',
-                        'password' => Hash::make('Admin12345!'),
+                        'password' => Hash::make('password'),
                         'role' => 'admin',
                         'npm' => null,
                         'updated_at' => $now,
@@ -71,14 +71,14 @@ class DatabaseSeeder extends Seeder
 
                     // Semua mahasiswa juga dibuatkan akun login.
                     $email = $item['npm'] === '5520124011'
-                        ? 'mahasiswa@siakad.test'
+                        ? 'mahasiswa@siakad.com'
                         : 'mahasiswa' . str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) . '@siakad.test';
 
                     DB::table('users')->updateOrInsert(
                         ['email' => $email],
                         [
                             'name' => $item['nama'],
-                            'password' => Hash::make('Mahasiswa12345!'),
+                            'password' => Hash::make('password'),
                             'role' => 'mahasiswa',
                             'npm' => $item['npm'],
                             'updated_at' => $now,
