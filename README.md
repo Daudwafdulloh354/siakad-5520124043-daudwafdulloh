@@ -124,13 +124,15 @@ Digunakan mahasiswa untuk mengambil mata kuliah, melihat KRS, drop mata kuliah, 
 ### Admin
 
 ```text
-Email    : admin@siakad.test
-Password : Admin12345!
+Email    : admin@siakad.com
+Password : password
 ```
 
 ### Mahasiswa
 
 ```text
-Email    : mahasiswa@siakad.test
-Password : Mahasiswa12345!
+Email    : mahasiswa@siakad.com
+Password : password
 ```
+LINK HOSTING 
+[https://siakad-5520124043-daudwafdulloh-production.up.railway.app](https://siakad-5520124043-daudwafdulloh-production.up.railway.app)
