@@ -4,10 +4,11 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
-    {
+{
         public function run(): void
         {
             DB::transaction(function (): void {
@@ -55,7 +56,7 @@ class DatabaseSeeder extends Seeder
                     ['npm' => '5520124008', 'nama' => 'Bagas Aditya'],
                     ['npm' => '5520124009', 'nama' => 'Putri Amelia'],
                     ['npm' => '5520124010', 'nama' => 'Reza Firmansyah'],
-                    ['npm' => '5520124011', 'nama' => 'Surya Pratama'],
+                    ['npm' => '5520124011', 'nama' => 'Daud Wafdulloh'],
                 ];
 
                 foreach ($mahasiswa as $index => $item) {

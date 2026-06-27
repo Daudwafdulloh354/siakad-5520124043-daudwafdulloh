@@ -101,9 +101,17 @@ class JadwalController extends Controller
             ->when($filterHari !== '', function ($query) use ($filterHari) {
                 $query->where('hari', $filterHari);
             })
-            ->orderByRaw(
-                "FIELD(hari, 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu')"
-            )
+            ->orderByRaw("
+                CASE
+                    WHEN hari = 'Senin' THEN 1
+                    WHEN hari = 'Selasa' THEN 2
+                    WHEN hari = 'Rabu' THEN 3
+                    WHEN hari = 'Kamis' THEN 4
+                    WHEN hari = 'Jumat' THEN 5
+                    WHEN hari = 'Sabtu' THEN 6
+                    ELSE 7
+                END
+            ")
             ->orderBy('jam');
     }
 
@@ -189,35 +197,16 @@ class JadwalController extends Controller
                 ],
             ],
             [
-                'kode_matakuliah.required' =>
-                    'Mata kuliah wajib dipilih.',
-
-                'kode_matakuliah.exists' =>
-                    'Mata kuliah tidak ditemukan.',
-
-                'nidn.required' =>
-                    'Dosen pengajar wajib dipilih.',
-
-                'nidn.exists' =>
-                    'Dosen tidak ditemukan.',
-
-                'kelas.required' =>
-                    'Kelas wajib diisi.',
-
-                'kelas.max' =>
-                    'Kelas maksimal 10 karakter.',
-
-                'hari.required' =>
-                    'Hari wajib dipilih.',
-
-                'hari.in' =>
-                    'Hari yang dipilih tidak valid.',
-
-                'jam.required' =>
-                    'Jam wajib diisi.',
-
-                'jam.date_format' =>
-                    'Format jam tidak valid.',
+                'kode_matakuliah.required' => 'Mata kuliah wajib dipilih.',
+                'kode_matakuliah.exists' => 'Mata kuliah tidak ditemukan.',
+                'nidn.required' => 'Dosen pengajar wajib dipilih.',
+                'nidn.exists' => 'Dosen tidak ditemukan.',
+                'kelas.required' => 'Kelas wajib diisi.',
+                'kelas.max' => 'Kelas maksimal 10 karakter.',
+                'hari.required' => 'Hari wajib dipilih.',
+                'hari.in' => 'Hari yang dipilih tidak valid.',
+                'jam.required' => 'Jam wajib diisi.',
+                'jam.date_format' => 'Format jam tidak valid.',
             ]
         );
     }
